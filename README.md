@@ -61,13 +61,13 @@ The `@astrojs/sitemap` integration generates `sitemap-index.xml` and the page si
 
 ## Netlify form notifications
 
-The enquiry form is named `geh-enquiry` and uses Netlify Forms, a required `form-name` hidden field and a honeypot field.
+The enquiry form is named `contact` and uses Netlify Forms, a required `form-name` hidden field and a honeypot field.
 
 Netlify form notifications are **not active by default**. To enable them:
 
 1. Deploy the site to Netlify.
 2. Open **Forms** in the Netlify project dashboard.
-3. Confirm the `geh-enquiry` form appears after a test submission.
+3. Confirm the `contact` form appears after a test submission.
 4. Open the form settings and add an email notification.
 5. Set the recipient to `contact@gehconsultingintl.com.ng`.
 6. Send and verify a test submission.
