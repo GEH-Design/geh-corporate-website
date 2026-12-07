@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --geh-red: #B0081A;
+  --geh-charcoal: #313133;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--geh-charcoal);
+  font-family: Inter, "Aptos", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--geh-red);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(176, 8, 26, 0.38);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .site-header {
+    box-shadow: 0 1px 0 rgba(49, 49, 51, 0.035);
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.35rem;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--geh-red);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .content-card,
+  .team-card {
+    border-radius: 0.85rem;
+  }
+
+  .footer-rule {
+    border-top: 2px solid var(--geh-red);
+  }
+}
+
+.hero-copy {
+  animation: rise-in 650ms both;
+}
+
+.hero-copy:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero-copy:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

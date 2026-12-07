@@ -1,0 +1,19 @@
+---
+interface Props {
+  light?: boolean;
+  compact?: boolean;
+}
+const { light = false, compact = false } = Astro.props;
+---
+<a class="inline-flex items-center gap-3" href="/" aria-label="GEH Consulting International Limited — Home">
+  <span class:list={[
+    'grid h-11 w-11 place-items-center rounded-full border-2 text-lg font-black tracking-tight',
+    light ? 'border-white text-white' : 'border-geh-red text-geh-red'
+  ]}>GEH</span>
+  {!compact && (
+    <span class:list={['max-w-44 leading-tight', light ? 'text-white' : 'text-geh-charcoal']}>
+      <span class="block text-sm font-bold">GEH Consulting</span>
+      <span class="block text-[10px] font-semibold uppercase tracking-[0.16em]">International Limited</span>
+    </span>
+  )}
+</a>

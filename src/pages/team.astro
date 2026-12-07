@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import TeamProfile from '../components/TeamProfile.astro';
+import CTA from '../components/CTA.astro';
+import { team } from '../data/team';
+---
+<BaseLayout
+  title="Our Team"
+  description="Meet the executive leadership structure of GEH Consulting International Limited."
+>
+  <PageHero
+    eyebrow="Executive Leadership"
+    title="Leadership aligned around strategic direction."
+    description="A multidisciplinary executive structure supporting GEH's work across operations, growth, research, partnerships and communications."
+  />
+  <section class="py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-geh-red">Our people</p>
+        <h2 class="mt-4 text-3xl font-bold text-geh-charcoal sm:text-4xl">Executive capability across the disciplines that matter.</h2>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {team.map((member) => <TeamProfile member={member} />)}
+      </div>
+    </div>
+  </section>
+  <CTA title="Connect with GEH." description="For executive, strategic or commercial enquiries, contact GEH Consulting International Limited." />
+</BaseLayout>

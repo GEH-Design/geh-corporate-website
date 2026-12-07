@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Enquiry Received"
+  description="Confirmation page for enquiries submitted to GEH Consulting International Limited."
+>
+  <section class="grid min-h-[560px] place-items-center bg-slate-50 px-5 py-20">
+    <div class="max-w-xl text-center">
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-geh-red text-2xl font-bold text-white" aria-hidden="true">✓</div>
+      <p class="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-geh-red">Enquiry submitted</p>
+      <h1 class="mt-4 text-4xl font-bold text-geh-charcoal">Thank you for contacting GEH.</h1>
+      <p class="mt-5 leading-8 text-slate-600">Your enquiry has been submitted. A member of the GEH team may follow up if further information is needed.</p>
+      <a href="/" class="mt-8 inline-flex rounded-md bg-geh-red px-6 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#920616]">Return to homepage</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout
+  title="Contact Us"
+  description="Contact GEH Consulting International Limited for consulting services, business partnerships or professional enquiries."
+>
+  <PageHero
+    eyebrow="Contact Us"
+    title="Tell us what you would like to achieve."
+    description="Share an enquiry about consulting support, commercial collaboration or an opportunity to work together."
+  />
+  <section class="py-20 lg:py-24">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+      <aside>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-geh-red">General enquiries</p>
+        <h2 class="mt-4 text-3xl font-bold text-geh-charcoal">Begin with a clear conversation.</h2>
+        <p class="mt-5 leading-8 text-slate-600">Use the form to provide a useful overview of your organisation, objective or proposal. Please include enough detail for GEH to understand how best to respond.</p>
+        <div class="mt-8 border-l-4 border-geh-red pl-5">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Email</p>
+          <a class="mt-2 block break-words text-sm font-bold text-geh-charcoal hover:text-geh-red" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
+        </div>
+      </aside>
+
+      <div>
+        <div id="form-feedback" role="status" aria-live="polite" class="mb-5 hidden rounded-xl border px-5 py-4 text-sm"></div>
+        <form
+          id="contact-form"
+          name="geh-enquiry"
+          method="POST"
+          action="/thank-you/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <input type="hidden" name="form-name" value="geh-enquiry" />
+          <p class="hidden">
+            <label>Do not fill this field if you are human: <input name="bot-field" /></label>
+          </p>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="full-name">Full Name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="organisation">Company or Organisation</label>
+              <input id="organisation" name="organisation" type="text" autocomplete="organization" class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="email">Email Address <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="country">Country <span aria-hidden="true">*</span></label>
+              <input id="country" name="country" type="text" autocomplete="country-name" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div>
+              <label class="text-sm font-bold text-geh-charcoal" for="subject">Subject of Enquiry <span aria-hidden="true">*</span></label>
+              <input id="subject" name="subject" type="text" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-sm font-bold text-geh-charcoal" for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="7" required class="mt-2 w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20"></textarea>
+            </div>
+          </div>
+          <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-5 text-slate-500"><span aria-hidden="true">*</span> Required fields</p>
+            <button id="submit-button" type="submit" class="rounded-md bg-geh-red px-6 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#920616] focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2">Send enquiry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector('#contact-form') as HTMLFormElement | null;
+  const feedback = document.querySelector('#form-feedback') as HTMLElement | null;
+  const button = document.querySelector('#submit-button') as HTMLButtonElement | null;
+
+  function showFeedback(message: string, error = false) {
+    if (!feedback) return;
+    feedback.textContent = message;
+    feedback.className = `mb-5 rounded-xl border px-5 py-4 text-sm ${error ? 'border-geh-red/30 bg-red-50 text-geh-red' : 'border-emerald-300 bg-emerald-50 text-emerald-800'}`;
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      showFeedback('Please complete all required fields and enter a valid email address.', true);
+      return;
+    }
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending...';
+    }
+
+    try {
+      const formData = new FormData(form);
+      const encodedData = new URLSearchParams();
+      formData.forEach((value, key) => encodedData.append(key, String(value)));
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodedData.toString()
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      window.location.assign('/thank-you/');
+    } catch {
+      showFeedback('We could not submit your enquiry. Please try again or email contact@gehconsultingintl.com.ng directly.', true);
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Send enquiry';
+      }
+    }
+  });
+</script>

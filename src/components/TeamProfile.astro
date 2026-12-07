@@ -1,0 +1,20 @@
+---
+import type { TeamMember } from '../data/team';
+interface Props { member: TeamMember }
+const { member } = Astro.props;
+const initials = member.name === 'Name to be confirmed'
+  ? 'GEH'
+  : member.name.split(' ').map((part) => part[0]).slice(0, 2).join('');
+---
+<article class="team-card border border-slate-200 bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-7">
+  <div class="mx-auto grid aspect-square w-40 max-w-full place-items-center rounded-full border-4 border-white bg-geh-charcoal shadow-[0_0_0_1px_rgba(49,49,51,0.12)] sm:w-44">
+    {member.image ? (
+      <img src={member.image} alt={`${member.name}, ${member.title}`} class="h-full w-full rounded-full object-cover" />
+    ) : (
+      <span class="text-2xl font-bold tracking-[0.12em] text-white/80" aria-label="Executive photograph to be supplied">{initials}</span>
+    )}
+  </div>
+  <h2 class="mt-6 text-xl font-bold text-geh-charcoal">{member.name}</h2>
+  <p class="mt-2 text-sm font-bold text-geh-red">{member.title}</p>
+  <p class="mt-4 text-sm leading-7 text-slate-600">{member.biography}</p>
+</article>

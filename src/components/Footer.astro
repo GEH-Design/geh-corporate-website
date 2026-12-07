@@ -1,0 +1,55 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="bg-geh-charcoal text-white">
+  <div class="footer-rule">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:py-16 md:grid-cols-[1.1fr_0.7fr_1.2fr] lg:px-8">
+      <div>
+      <Logo light />
+        <p class="mt-5 max-w-sm text-sm leading-7 text-white/70">A Nigerian-based consulting company serving international markets through strategic thinking, innovation and partnerships.</p>
+        <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Connecting Businesses With Opportunities.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Explore</h2>
+        <ul class="mt-5 space-y-3.5 text-sm text-white/80">
+          <li><a class="transition-colors hover:text-white" href="/about/">About Us</a></li>
+          <li><a class="transition-colors hover:text-white" href="/services/">Our Services</a></li>
+          <li><a class="transition-colors hover:text-white" href="/partnerships/">Partnerships &amp; Opportunities</a></li>
+          <li><a class="transition-colors hover:text-white" href="/team/">Our Team</a></li>
+          <li><a class="transition-colors hover:text-white" href="/contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Contact</h2>
+        <p class="mt-4 text-sm leading-6 text-white/70">Discuss a consulting requirement or explore a potential collaboration.</p>
+        <address class="mt-5 not-italic">
+          <ul class="space-y-4 text-sm text-white/85">
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <a class="break-all transition-colors hover:text-white" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10.3a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg>
+              <a class="transition-colors hover:text-white" href="tel:+2347064374217">+234 706 437 4217</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10.3a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg>
+              <a class="transition-colors hover:text-white" href="tel:+2348106326090">+234 810 632 6090</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>No. 52, Abraka/Kwale Road, Umuebu, Delta State, Nigeria.</span>
+            </li>
+          </ul>
+        </address>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <p>&copy; {year} GEH Consulting International Limited.</p>
+      <p>Nigeria <span class="mx-1.5 text-white/30">/</span> International Markets</p>
+    </div>
+  </div>
+</footer>

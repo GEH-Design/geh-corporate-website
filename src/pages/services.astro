@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTA from '../components/CTA.astro';
+import { services } from '../data/services';
+---
+<BaseLayout
+  title="Our Services"
+  description="Explore GEH Consulting's services in strategy, market entry, business development, research, digital solutions, HR, consultancy and training."
+>
+  <PageHero
+    eyebrow="Our Services"
+    title="Consulting capabilities with a practical focus."
+    description="We support organisations across strategy, growth, operations, technology and people with solutions shaped around specific priorities."
+  />
+  <section class="bg-slate-50 py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="grid gap-5 md:grid-cols-2">
+        {services.map((service, index) => (
+          <ServiceCard number={index + 1} title={service.title} description={service.description} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="py-16">
+    <div class="mx-auto max-w-4xl px-5 text-center lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-geh-red">Your objectives</p>
+      <h2 class="mt-4 text-3xl font-bold text-geh-charcoal">Need support outside a standard service category?</h2>
+      <p class="mt-5 leading-8 text-slate-600">Share the challenge or opportunity you are addressing. Our response will begin with understanding your context and the outcome you need to achieve.</p>
+      <a href="/contact/" class="mt-7 inline-flex rounded-md bg-geh-red px-6 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#920616]">Discuss your requirement</a>
+    </div>
+  </section>
+  <CTA title="Start a focused conversation with GEH." description="Tell us what you are planning, improving or trying to solve." label="Make an enquiry" />
+</BaseLayout>

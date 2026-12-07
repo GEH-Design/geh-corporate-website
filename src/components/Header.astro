@@ -1,0 +1,63 @@
+---
+import Logo from './Logo.astro';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About Us' },
+  { href: '/services/', label: 'Our Services' },
+  { href: '/partnerships/', label: 'Partnerships & Opportunities' },
+  { href: '/team/', label: 'Our Team' },
+  { href: '/contact/', label: 'Contact Us' }
+];
+---
+<header class="site-header sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
+    <Logo />
+    <nav class="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'nav-link text-[13px] font-semibold transition-colors hover:text-geh-red',
+            pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+              ? 'text-geh-red is-active'
+              : 'text-geh-charcoal'
+          ]}
+          aria-current={pathname === link.href ? 'page' : undefined}
+        >{link.label}</a>
+      ))}
+      <a href="/contact/" class="ml-1 rounded-md bg-geh-red px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-white shadow-sm transition hover:bg-[#920616] focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2">Enquire</a>
+    </nav>
+    <button id="menu-button" type="button" class="grid h-11 w-11 place-items-center rounded-md border border-slate-300 text-geh-charcoal transition hover:border-geh-charcoal lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+      <svg id="menu-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu hidden border-t border-slate-200 bg-white px-5 py-5 lg:hidden" aria-label="Mobile navigation">
+    <div class="mx-auto flex max-w-7xl flex-col">
+      {links.map((link) => (
+        <a href={link.href} aria-current={pathname === link.href ? 'page' : undefined} class:list={['border-b border-slate-100 py-3.5 text-sm font-semibold transition-colors hover:text-geh-red', pathname === link.href ? 'text-geh-red' : 'text-geh-charcoal']}>{link.label}</a>
+      ))}
+      <a href="/contact/" class="mt-5 rounded-md bg-geh-red px-5 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-[#920616]">Start an enquiry</a>
+    </div>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector('#menu-button');
+  const menu = document.querySelector('#mobile-menu');
+  const closeMenu = () => {
+    button?.setAttribute('aria-expanded', 'false');
+    button?.setAttribute('aria-label', 'Open navigation menu');
+    menu?.classList.add('hidden');
+  };
+  button?.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+    menu?.classList.toggle('hidden');
+  });
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+</script>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+
+const audiences = [
+  'Strategic partners',
+  'Corporate organisations',
+  'Institutions',
+  'Business owners',
+  'Investors and commercial collaborators',
+  'International business partners'
+];
+---
+<BaseLayout
+  title="Partnerships & Opportunities"
+  description="Explore collaboration opportunities with GEH Consulting International Limited across strategic, corporate and international business partnerships."
+>
+  <PageHero
+    eyebrow="Partnerships & Opportunities"
+    title="Collaboration opens paths to greater possibility."
+    description="GEH welcomes meaningful opportunities for business development and mutually beneficial partnerships."
+  />
+  <section class="py-20 lg:py-24">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_0.75fr] lg:px-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-geh-red">Collaborate with GEH</p>
+        <h2 class="mt-4 text-3xl font-bold leading-tight text-geh-charcoal sm:text-4xl">We value partnerships built on shared purpose, clear expectations and long-term potential.</h2>
+        <div class="mt-7 space-y-5 leading-8 text-slate-600">
+          <p>Our perspective is international, yet grounded in the realities of business in Nigeria and the wider markets organisations seek to access. We believe constructive relationships can bring complementary capabilities together in ways that create new opportunities.</p>
+          <p>GEH welcomes conversations that may lead to strategic alliances, market development initiatives, institutional collaboration, commercial relationships or international business cooperation.</p>
+          <p>Every opportunity is approached with professional attention, appropriate diligence and a focus on outcomes that can benefit all parties involved.</p>
+        </div>
+      </div>
+      <aside class="rounded-xl bg-geh-charcoal p-8 text-white">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Who we welcome</p>
+        <ul class="mt-6 space-y-4">
+          {audiences.map((audience) => (
+            <li class="flex gap-3 border-b border-white/10 pb-4 text-sm font-semibold">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-geh-red"></span>
+              {audience}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="bg-slate-50 py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        {[
+          ['Define', 'Identify a clear opportunity, objective or area where collaboration could add value.'],
+          ['Connect', 'Introduce the organisations, capabilities and context that could shape the relationship.'],
+          ['Explore', 'Begin a professional conversation focused on feasibility and mutually beneficial next steps.']
+        ].map(([title, description], index) => (
+          <article class="content-card border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+            <span class="text-3xl font-light text-geh-red">0{index + 1}</span>
+            <h2 class="mt-6 text-xl font-bold text-geh-charcoal">{title}</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA title="Have an opportunity worth exploring?" description="Share a partnership idea or a collaboration opportunity with GEH Consulting International Limited." label="Contact our team" />
+</BaseLayout>
