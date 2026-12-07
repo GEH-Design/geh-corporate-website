@@ -9,12 +9,16 @@
     "build": "astro check && astro build",
     "preview": "astro preview"
   },
-  "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/sitemap": "^3.4.2",
-    "@astrojs/tailwind": "^6.0.2",
-    "astro": "^5.13.5",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3"
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
   }
 }

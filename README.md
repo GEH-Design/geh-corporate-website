@@ -8,7 +8,13 @@ Official corporate website for GEH Consulting International Limited, a Nigerian-
 - TypeScript
 - Netlify Forms
 
+## Node.js requirement
+
+This project requires Node.js `22.23.4` or newer. The `.nvmrc` file and `netlify.toml` pin Netlify builds to Node.js `22.23.4`.
+
 ## Local development
+
+Use Node.js `22.23.4` or newer, then:
 
 ```bash
 npm install

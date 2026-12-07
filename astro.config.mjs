@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL,
-  integrations: [tailwind({ applyBaseStyles: false }), sitemap()],
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()]
+  },
   output: 'static',
   build: { format: 'directory' }
 });
