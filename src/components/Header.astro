@@ -1,6 +1,4 @@
 ---
-import Logo from './Logo.astro';
-
 const pathname = Astro.url.pathname;
 const links = [
   { href: '/', label: 'Home' },
@@ -13,7 +11,20 @@ const links = [
 ---
 <header class="site-header sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
-    <Logo />
+    <a class="inline-flex items-center gap-3" href="/" aria-label="GEH Consulting International Limited — Home">
+      <img
+        src="/images/geh-logo.png"
+        alt="GEH Consulting International Limited official logo"
+        width="1254"
+        height="1254"
+        decoding="async"
+        class="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
+      />
+      <span class="max-w-44 leading-tight text-geh-charcoal">
+        <span class="block text-sm font-bold">GEH Consulting</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-[0.16em]">International Limited</span>
+      </span>
+    </a>
     <nav class="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary navigation">
       {links.map((link) => (
         <a
