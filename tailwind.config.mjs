@@ -7,11 +7,13 @@ export default {
         geh: {
           red: '#B0081A',
           charcoal: '#313133',
-          white: '#FFFFFF'
+          white: '#FFFFFF',
+          ivory: '#F7F4EE'
         }
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
+        sans: ['Aptos', 'Segoe UI', 'Helvetica Neue', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Georgia', 'serif']
       }
     }
   },

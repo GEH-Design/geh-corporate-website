@@ -1,0 +1,152 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  slideCount: number;
+  layout?: 'single' | 'cards';
+}
+
+const { id, label, slideCount, layout = 'single' } = Astro.props;
+---
+<section
+  id={id}
+  class="carousel"
+  data-carousel
+  data-carousel-layout={layout}
+  aria-label={label}
+  aria-roledescription="carousel"
+>
+  <div class="carousel-viewport -mx-1 px-1 pb-2" data-carousel-viewport tabindex="0" aria-label={`${label} slides`}>
+    <slot />
+  </div>
+  <p class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></p>
+  <div class="carousel-controls mt-6 flex flex-wrap items-center justify-between gap-4" data-carousel-controls>
+    <div class="flex items-center gap-2" role="group" aria-label={`${label} slide controls`}>
+      <button
+        class="grid h-12 w-12 place-items-center rounded-full border border-geh-charcoal/20 bg-white text-geh-charcoal transition hover:border-geh-red hover:text-geh-red focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+        type="button"
+        data-carousel-previous
+        aria-label={`Previous ${label.toLowerCase()} slide`}
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button
+        class="grid h-12 w-12 place-items-center rounded-full border border-geh-charcoal/20 bg-white text-geh-charcoal transition hover:border-geh-red hover:text-geh-red focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+        type="button"
+        data-carousel-next
+        aria-label={`Next ${label.toLowerCase()} slide`}
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="flex max-w-full flex-wrap items-center gap-2.5" role="group" aria-label={`${label} slide indicators`} data-carousel-indicators>
+      {Array.from({ length: slideCount }, (_, index) => (
+        <button
+          class="carousel-indicator h-2.5 w-2.5 rounded-full bg-geh-charcoal/20 focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2"
+          type="button"
+          data-carousel-to={index}
+          aria-label={`Go to ${label.toLowerCase()} slide ${index + 1}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        ></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousels = document.querySelectorAll<HTMLElement>('[data-carousel]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  carousels.forEach((carousel) => {
+    const viewport = carousel.querySelector<HTMLElement>('[data-carousel-viewport]');
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const previous = carousel.querySelector<HTMLButtonElement>('[data-carousel-previous]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const indicators = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-to]'));
+    const status = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+
+    if (!viewport || slides.length === 0 || !previous || !next || !status || indicators.length !== slides.length) return;
+
+    const carouselLabel = carousel.getAttribute('aria-label') ?? 'carousel';
+    let activeIndex = 0;
+    let scrollFrame = 0;
+    let statusTimeout: number | undefined;
+
+    const scrollToSlide = (index: number) => {
+      const boundedIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[boundedIndex];
+      const left = viewport.scrollLeft + slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left;
+
+      viewport.scrollTo({
+        left,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    };
+
+    const getVisibleSlideCount = () => {
+      if (carousel.dataset.carouselLayout !== 'cards') return 1;
+      const viewportBounds = viewport.getBoundingClientRect();
+      const count = slides.filter((slide) => {
+        const bounds = slide.getBoundingClientRect();
+        return bounds.left >= viewportBounds.left - 1 && bounds.right <= viewportBounds.right + 1;
+      }).length;
+      return Math.max(1, count);
+    };
+
+    const updateControls = () => {
+      const viewportLeft = viewport.getBoundingClientRect().left;
+      const nextIndex = slides.reduce((closest, slide, index) => {
+        const closestDistance = Math.abs(slides[closest].getBoundingClientRect().left - viewportLeft);
+        const distance = Math.abs(slide.getBoundingClientRect().left - viewportLeft);
+        return distance < closestDistance ? index : closest;
+      }, 0);
+      const changed = nextIndex !== activeIndex;
+      activeIndex = nextIndex;
+
+      previous.disabled = viewport.scrollLeft <= 1;
+      next.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1;
+      indicators.forEach((indicator, index) => {
+        if (index === activeIndex) indicator.setAttribute('aria-current', 'true');
+        else indicator.removeAttribute('aria-current');
+      });
+      if (changed) {
+        window.clearTimeout(statusTimeout);
+        statusTimeout = window.setTimeout(() => {
+          status.textContent = `Slide ${activeIndex + 1} of ${slides.length} in ${carouselLabel}.`;
+        }, 180);
+      }
+    };
+
+    previous.addEventListener('click', () => scrollToSlide(activeIndex - getVisibleSlideCount()));
+    next.addEventListener('click', () => scrollToSlide(activeIndex + getVisibleSlideCount()));
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => scrollToSlide(index));
+    });
+
+    viewport.addEventListener('scroll', () => {
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = window.requestAnimationFrame(updateControls);
+    }, { passive: true });
+    window.addEventListener('resize', updateControls, { passive: true });
+
+    viewport.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollToSlide(activeIndex - getVisibleSlideCount());
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollToSlide(activeIndex + getVisibleSlideCount());
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        scrollToSlide(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        scrollToSlide(slides.length - 1);
+      }
+    });
+
+    carousel.dataset.initialized = 'true';
+    updateControls();
+  });
+</script>

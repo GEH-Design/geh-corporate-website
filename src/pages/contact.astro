@@ -11,15 +11,29 @@ import PageHero from '../components/PageHero.astro';
     title="Tell us what you would like to achieve."
     description="Share an enquiry about consulting support, commercial collaboration or an opportunity to work together."
   />
-  <section class="py-20 lg:py-24">
-    <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+  <section class="bg-white py-14 sm:py-20 lg:py-24">
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8">
       <aside>
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-geh-red">General enquiries</p>
-        <h2 class="mt-4 text-3xl font-bold text-geh-charcoal">Begin with a clear conversation.</h2>
-        <p class="mt-5 leading-8 text-slate-600">Use the form to provide a useful overview of your organisation, objective or proposal. Please include enough detail for GEH to understand how best to respond.</p>
-        <div class="mt-8 border-l-4 border-geh-red pl-5">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Email</p>
-          <a class="mt-2 block break-words text-sm font-bold text-geh-charcoal hover:text-geh-red" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
+        <p class="section-kicker">General enquiries</p>
+        <h2 class="section-heading mt-4">Begin with a clear conversation.</h2>
+        <p class="mt-5 text-sm leading-7 text-slate-600 sm:text-[15px] sm:leading-8">Use the form to provide a useful overview of your organisation, objective or proposal. Please include enough detail for GEH to understand how best to respond.</p>
+        <div class="premium-card mt-7 p-5 sm:p-6">
+          <h3 class="text-xl text-geh-charcoal">Contact details</h3>
+          <address class="mt-5 space-y-5 not-italic">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Email</p>
+              <a class="mt-1.5 block break-words text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Telephone</p>
+              <a class="mt-1.5 block text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2347064374217">+234 706 437 4217</a>
+              <a class="mt-1 block text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2348106326090">+234 810 632 6090</a>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Address</p>
+              <p class="mt-1.5 text-sm leading-6 text-slate-700">No. 52, Abraka/Kwale Road, Umuebu, Delta State, Nigeria.</p>
+            </div>
+          </address>
         </div>
       </aside>
 
@@ -32,7 +46,7 @@ import PageHero from '../components/PageHero.astro';
           action="/thank-you/"
           data-netlify="true"
           netlify-honeypot="bot-field"
-          class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          class="premium-card p-5 sm:p-8 lg:p-9"
         >
           <input type="hidden" name="form-name" value="contact" />
           <p class="hidden">
@@ -70,7 +84,7 @@ import PageHero from '../components/PageHero.astro';
           </div>
           <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-xs leading-5 text-slate-500"><span aria-hidden="true">*</span> Required fields</p>
-            <button id="submit-button" type="submit" class="rounded-md bg-geh-red px-6 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#920616] focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2">Send enquiry</button>
+            <button id="submit-button" type="submit" class="btn-primary focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2">Send enquiry</button>
           </div>
         </form>
       </div>
