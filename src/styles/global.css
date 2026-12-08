@@ -5,19 +5,33 @@
   color-scheme: light;
   --geh-red: #B0081A;
   --geh-charcoal: #313133;
+  --geh-ivory: #F7F4EE;
+  --geh-paper: #FCFBF8;
+  --geh-line: rgba(49, 49, 51, 0.12);
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: Aptos, "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: var(--geh-paper);
   color: var(--geh-charcoal);
-  font-family: Inter, "Aptos", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 ::selection {
@@ -32,7 +46,7 @@ body {
 
 @layer components {
   .site-header {
-    box-shadow: 0 1px 0 rgba(49, 49, 51, 0.035);
+    box-shadow: 0 1px 0 rgba(49, 49, 51, 0.06);
   }
 
   .nav-link {
@@ -60,7 +74,71 @@ body {
 
   .content-card,
   .team-card {
-    border-radius: 0.85rem;
+    border-radius: 1rem;
+  }
+
+  .section-kicker {
+    color: var(--geh-red);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .section-heading {
+    max-width: 48rem;
+    color: var(--geh-charcoal);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    padding: 0.85rem 1.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .btn-primary {
+    background: var(--geh-red);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #920616;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--geh-line);
+    background: transparent;
+    color: var(--geh-charcoal);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--geh-charcoal);
+    background: var(--geh-charcoal);
+    color: #fff;
+  }
+
+  .premium-card {
+    border: 1px solid var(--geh-line);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(49, 49, 51, 0.055);
   }
 
   .footer-rule {
@@ -80,6 +158,49 @@ body {
   animation-delay: 160ms;
 }
 
+.carousel-viewport {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel[data-carousel-layout="cards"] .carousel-slide {
+  flex-basis: min(86%, 23rem);
+}
+
+.carousel-controls {
+  visibility: hidden;
+}
+
+.carousel[data-initialized="true"] .carousel-controls {
+  visibility: visible;
+}
+
+.carousel-indicator[aria-current="true"] {
+  background: var(--geh-red);
+  transform: scaleX(1.3);
+}
+
+.carousel-indicator {
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -91,8 +212,28 @@ body {
   }
 }
 
+@media (min-width: 40rem) {
+  .carousel-viewport {
+    gap: 1.25rem;
+  }
+
+  .carousel[data-carousel-layout="cards"] .carousel-slide {
+    flex-basis: calc((100% - 1.25rem) / 2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel[data-carousel-layout="cards"] .carousel-slide {
+    flex-basis: calc((100% - 2.5rem) / 3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
+    scroll-behavior: auto;
+  }
+
+  .carousel-viewport {
     scroll-behavior: auto;
   }
 

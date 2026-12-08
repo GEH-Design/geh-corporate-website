@@ -5,13 +5,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Enquiry Received"
   description="Confirmation page for enquiries submitted to GEH Consulting International Limited."
 >
-  <section class="grid min-h-[560px] place-items-center bg-slate-50 px-5 py-20">
-    <div class="max-w-xl text-center">
-      <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-geh-red text-2xl font-bold text-white" aria-hidden="true">✓</div>
-      <p class="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-geh-red">Enquiry submitted</p>
-      <h1 class="mt-4 text-4xl font-bold text-geh-charcoal">Thank you for contacting GEH.</h1>
-      <p class="mt-5 leading-8 text-slate-600">Your enquiry has been submitted. A member of the GEH team may follow up if further information is needed.</p>
-      <a href="/" class="mt-8 inline-flex rounded-md bg-geh-red px-6 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#920616]">Return to homepage</a>
+  <section class="grid min-h-[min(76vh,700px)] place-items-center bg-geh-ivory px-5 py-16 sm:px-6 sm:py-20">
+    <div class="w-full max-w-2xl border border-geh-charcoal/10 bg-white px-6 py-10 text-center shadow-[0_20px_70px_rgba(49,49,51,0.07)] sm:px-12 sm:py-14">
+      <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-geh-charcoal text-xl text-white" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg>
+      </div>
+      <p class="section-kicker mt-7">Enquiry submitted</p>
+      <h1 class="mt-4 text-4xl leading-tight text-geh-charcoal sm:text-5xl">Thank you for contacting GEH.</h1>
+      <p class="mx-auto mt-5 max-w-lg text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">Your enquiry has been submitted. A member of the GEH team may follow up if further information is needed.</p>
+      <a href="/" class="btn-primary mt-8">Return to homepage</a>
     </div>
   </section>
 </BaseLayout>
