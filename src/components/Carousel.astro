@@ -42,7 +42,7 @@ const { id, label, slideCount, layout = 'single' } = Astro.props;
     <div class="flex max-w-full flex-wrap items-center gap-2.5" role="group" aria-label={`${label} slide indicators`} data-carousel-indicators>
       {Array.from({ length: slideCount }, (_, index) => (
         <button
-          class="carousel-indicator h-2.5 w-2.5 rounded-full bg-geh-charcoal/20 focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2"
+          class="carousel-indicator grid h-11 w-11 shrink-0 place-items-center rounded-full focus:outline-none focus:ring-2 focus:ring-geh-red focus:ring-offset-2"
           type="button"
           data-carousel-to={index}
           aria-label={`Go to ${label.toLowerCase()} slide ${index + 1}`}

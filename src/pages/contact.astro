@@ -22,12 +22,12 @@ import PageHero from '../components/PageHero.astro';
           <address class="mt-5 space-y-5 not-italic">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Email</p>
-              <a class="mt-1.5 block break-words text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
+              <a class="mt-1.5 inline-flex min-h-11 items-center break-words text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="mailto:contact@gehconsultingintl.com.ng">contact@gehconsultingintl.com.ng</a>
             </div>
             <div>
               <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Telephone</p>
-              <a class="mt-1.5 block text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2347064374217">+234 706 437 4217</a>
-              <a class="mt-1 block text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2348106326090">+234 810 632 6090</a>
+              <a class="mt-1.5 inline-flex min-h-11 items-center text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2347064374217">+234 706 437 4217</a>
+              <a class="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-geh-charcoal hover:text-geh-red" href="tel:+2348106326090">+234 810 632 6090</a>
             </div>
             <div>
               <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Address</p>
@@ -55,31 +55,31 @@ import PageHero from '../components/PageHero.astro';
           <div class="grid gap-6 sm:grid-cols-2">
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="full-name">Full Name <span aria-hidden="true">*</span></label>
-              <input id="full-name" name="full-name" type="text" autocomplete="name" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="organisation">Company or Organisation</label>
-              <input id="organisation" name="organisation" type="text" autocomplete="organization" class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="organisation" name="organisation" type="text" autocomplete="organization" class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="email">Email Address <span aria-hidden="true">*</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="email" name="email" type="email" autocomplete="email" required class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="phone">Phone Number</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="phone" name="phone" type="tel" autocomplete="tel" class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="country">Country <span aria-hidden="true">*</span></label>
-              <input id="country" name="country" type="text" autocomplete="country-name" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="country" name="country" type="text" autocomplete="country-name" required class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div>
               <label class="text-sm font-bold text-geh-charcoal" for="subject">Subject of Enquiry <span aria-hidden="true">*</span></label>
-              <input id="subject" name="subject" type="text" required class="mt-2 w-full rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20" />
+              <input id="subject" name="subject" type="text" required class="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm" />
             </div>
             <div class="sm:col-span-2">
               <label class="text-sm font-bold text-geh-charcoal" for="message">Message <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="7" required class="mt-2 w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20"></textarea>
+              <textarea id="message" name="message" rows="7" required class="mt-2 min-h-12 w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-base text-geh-charcoal outline-none transition focus:border-geh-red focus:ring-2 focus:ring-geh-red/20 sm:text-sm"></textarea>
             </div>
           </div>
           <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

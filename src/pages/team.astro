@@ -33,7 +33,7 @@ import { team } from '../data/team';
           >
             <div class="grid min-h-full gap-7 border border-geh-charcoal/10 bg-geh-paper p-6 sm:gap-10 sm:p-9 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-14 lg:p-12">
               <div class="flex flex-col items-center text-center">
-                <div class="mx-auto grid aspect-square w-44 max-w-full place-items-center overflow-hidden rounded-full border-4 border-white bg-geh-charcoal shadow-[0_0_0_1px_rgba(49,49,51,0.12)] sm:w-52 lg:w-64">
+                <div class="mx-auto aspect-[4/5] w-44 max-w-full overflow-hidden rounded-sm border border-geh-charcoal/10 bg-geh-ivory shadow-[0_0_0_1px_rgba(49,49,51,0.08)] sm:w-52 lg:w-64">
                   {member.image ? (
                     <img
                       src={member.image}
@@ -43,8 +43,7 @@ import { team } from '../data/team';
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       class:list={[
-                        'h-full w-full rounded-full object-cover',
-                        member.image === '/images/team/marketing-director.png' && 'object-[center_35%]'
+                        'h-full w-full object-cover object-[center_28%]'
                       ]}
                     />
                   ) : (
