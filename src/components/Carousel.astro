@@ -67,6 +67,7 @@ const { id, label, slideCount, layout = 'single' } = Astro.props;
 
     if (!viewport || slides.length === 0 || !previous || !next || !status || indicators.length !== slides.length) return;
 
+    const carouselLabel = carousel.getAttribute('aria-label') ?? 'carousel';
     let activeIndex = 0;
     let scrollFrame = 0;
     let statusTimeout: number | undefined;
@@ -111,7 +112,7 @@ const { id, label, slideCount, layout = 'single' } = Astro.props;
       if (changed) {
         window.clearTimeout(statusTimeout);
         statusTimeout = window.setTimeout(() => {
-          status.textContent = `Slide ${activeIndex + 1} of ${slides.length} in ${label}.`;
+          status.textContent = `Slide ${activeIndex + 1} of ${slides.length} in ${carouselLabel}.`;
         }, 180);
       }
     };
